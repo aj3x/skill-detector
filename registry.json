@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0",
+  "metadata": {
+    "source": "git:github.com/acme/pi-skills",
+    "version": "v2.1.0",
+    "description": "Acme organization skill registry"
+  },
+  "skills": {
+    "react-v19": {
+      "path": "skills/frontend/react-v19",
+      "triggers": {
+        "files": ["package.json", "vite.config.*", "next.config.*"],
+        "dependencies": ["react", "next", "react-dom"],
+        "globs": ["src/**/*.tsx", "src/**/*.jsx"]
+      }
+    },
+    "vue-composition": {
+      "path": "skills/frontend/vue-composition",
+      "triggers": {
+        "dependencies": ["vue"],
+        "files": ["vue.config.*"],
+        "globs": ["src/**/*.vue", "components/**/*.vue"]
+      }
+    },
+    "angular-standalone": {
+      "path": "skills/frontend/angular-standalone",
+      "triggers": {
+        "dependencies": ["@angular/core"],
+        "files": ["angular.json"],
+        "globs": ["src/**/*.component.ts"]
+      }
+    },
+    "fastapi-crud": {
+      "path": "skills/api/fastapi-crud",
+      "triggers": {
+        "dependencies": ["fastapi", "uvicorn"],
+        "files": ["pyproject.toml", "requirements.txt", "main.py"],
+        "globs": ["**/routes/*.py", "**/routers/*.py"]
+      }
+    },
+    "django-rest": {
+      "path": "skills/api/django-rest",
+      "triggers": {
+        "dependencies": ["django", "djangorestframework"],
+        "files": ["manage.py", "settings.py"],
+        "globs": ["**/models.py", "**/serializers.py"]
+      }
+    },
+    "docker-compose": {
+      "path": "skills/infra/docker-compose",
+      "triggers": {
+        "files": ["docker-compose.yml", "docker-compose.yaml", "compose.yml", "compose.yaml", "Dockerfile"]
+      }
+    },
+    "terraform-aws": {
+      "path": "skills/infra/terraform-aws",
+      "triggers": {
+        "files": ["*.tf", "terraform.tfvars"],
+        "globs": ["**/*.tf"]
+      }
+    },
+    "kubernetes": {
+      "path": "skills/infra/kubernetes",
+      "triggers": {
+        "files": ["kustomization.yaml", "deployment.yaml"],
+        "globs": ["**/*.yaml", "**/*.yml"],
+        "script": "grep -q 'apiVersion: apps/v1' **/*.yaml 2>/dev/null"
+      }
+    },
+    "playwright-e2e": {
+      "path": "skills/testing/playwright-e2e",
+      "triggers": {
+        "dependencies": ["@playwright/test"],
+        "files": ["playwright.config.*"],
+        "globs": ["tests/**/*.spec.*", "e2e/**/*.spec.*"]
+      }
+    },
+    "jest-unit": {
+      "path": "skills/testing/jest-unit",
+      "triggers": {
+        "dependencies": ["jest", "vitest"],
+        "files": ["jest.config.*", "vitest.config.*"]
+      }
+    },
+    "pytest-patterns": {
+      "path": "skills/testing/pytest-patterns",
+      "triggers": {
+        "dependencies": ["pytest"],
+        "files": ["pytest.ini", "setup.cfg", "pyproject.toml"],
+        "globs": ["tests/**/*.py", "test_*.py"]
+      }
+    },
+    "code-review": {
+      "path": "skills/meta/code-review",
+      "triggers": {
+        "script": "test -d .git"
+      }
+    }
+  }
+}

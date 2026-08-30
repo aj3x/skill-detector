@@ -1,0 +1,13 @@
+{
+  "packages": [
+    {
+      "source": "git:github.com/acme/pi-skills@v2.1.0",
+      "skills": [
+        "skills/frontend/react-v19",
+        "skills/infra/docker-compose",
+        "skills/testing/playwright-e2e",
+        "skills/testing/jest-unit"
+      ]
+    }
+  ]
+}

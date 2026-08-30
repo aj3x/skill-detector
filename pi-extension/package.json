@@ -1,0 +1,10 @@
+{
+  "name": "@acme/pi-skill-detector",
+  "version": "1.0.0",
+  "description": "Auto-detect and configure Pi skills from a central registry",
+  "keywords": ["pi-package"],
+  "license": "MIT",
+  "pi": {
+    "extensions": ["./index.ts"]
+  }
+}
